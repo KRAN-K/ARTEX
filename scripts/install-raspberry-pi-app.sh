@@ -3,9 +3,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP_DIR="$HOME/.local/share/artex"
 BIN_DIR="$HOME/.local/bin"
+ICON_DIR="$HOME/.local/share/icons/hicolor/scalable/apps"
 DESKTOP_DIR="$HOME/.local/share/applications"
-mkdir -p "$APP_DIR" "$BIN_DIR" "$DESKTOP_DIR"
+mkdir -p "$APP_DIR" "$BIN_DIR" "$DESKTOP_DIR" "$ICON_DIR"
 cp -a "$ROOT/." "$APP_DIR/"
+if [[ -f "$APP_DIR/web/public/logo.svg" ]]; then
+  cp "$APP_DIR/web/public/logo.svg" "$ICON_DIR/artex.svg"
+fi
 cat > "$BIN_DIR/artex" <<EOF
 #!/usr/bin/env bash
 exec bash "$APP_DIR/scripts/artex-desktop.sh" "\$@"
@@ -18,7 +22,7 @@ Type=Application
 Name=ARTEX
 Comment=Open your self-hosted ARTEX security console
 Exec=$BIN_DIR/artex
-Icon=applications-internet
+Icon=artex
 Terminal=true
 Categories=Network;Security;
 StartupNotify=true
