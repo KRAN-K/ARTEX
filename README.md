@@ -82,6 +82,17 @@ docker compose logs artex | grep "Setup token"
 
 ---
 
+## Android and Raspberry Pi OS apps
+
+This fork includes two companion distribution paths:
+
+- **Android APK:** a lightweight WebView client that connects to an existing ARTEX server. It does not run the PostgreSQL database, Docker engine, or isolated task workers on Android. Build it with the [Android APK workflow](.github/workflows/android-apk.yml); the debug APK is uploaded as a workflow artifact.
+- **Raspberry Pi OS desktop app:** a menu launcher for the supported Docker Compose deployment. Use 64-bit Raspberry Pi OS on a Pi 4 or Pi 5, install Docker Engine and Compose v2, configure `.env`, then follow [the Raspberry Pi install guide](raspberry-pi/README.md).
+
+The Pi deployment builds ARM64 images from source. The [ARM64 image workflow](.github/workflows/raspberry-pi-arm64.yml) validates the server, runner, worker and egress-proxy images for `linux/arm64`.
+
+These clients are intended for authorized security testing only. Keep the ARTEX console private or behind properly protected remote access.
+
 ## Multi-provider workers
 
 In **System → LLM**, configure the profiles you want to use. In **System → Settings**,
