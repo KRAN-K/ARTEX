@@ -1,0 +1,46 @@
+name: Raspberry Pi ARM64 images
+on:
+  push:
+    branches: [main, feature/android-apk-raspberry-pi-app]
+    paths:
+      - 'Dockerfile'
+      - 'Dockerfile.runner'
+      - 'Dockerfile.worker'
+      - 'Dockerfile.egress-proxy'
+      - '.github/workflows/raspberry-pi-arm64.yml'
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - 'Dockerfile.runner'
+      - 'Dockerfile.worker'
+      - 'Dockerfile.egress-proxy'
+      - '.github/workflows/raspberry-pi-arm64.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-arm64:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: artex
+            dockerfile: Dockerfile
+          - name: artex-runner
+            dockerfile: Dockerfile.runner
+          - name: artex-worker
+            dockerfile: Dockerfile.worker
+          - name: artex-egress-proxy
+            dockerfile: Dockerfile.egress-proxy
+    name: Build ${{ matrix.name }} (linux/arm64)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: linux/arm64
+          push: false
+          tags: artex-ci:${{ matrix.name }}
