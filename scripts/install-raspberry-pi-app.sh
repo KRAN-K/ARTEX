@@ -6,10 +6,9 @@ BIN_DIR="$HOME/.local/bin"
 DESKTOP_DIR="$HOME/.local/share/applications"
 mkdir -p "$APP_DIR" "$BIN_DIR" "$DESKTOP_DIR"
 cp -a "$ROOT/." "$APP_DIR/"
-chmod +x "$APP_DIR/scripts/artex-desktop.sh"
 cat > "$BIN_DIR/artex" <<EOF
 #!/usr/bin/env bash
-exec "$APP_DIR/scripts/artex-desktop.sh" "\$@"
+exec bash "$APP_DIR/scripts/artex-desktop.sh" "\$@"
 EOF
 chmod +x "$BIN_DIR/artex"
 cat > "$DESKTOP_DIR/artex.desktop" <<EOF
@@ -20,7 +19,7 @@ Name=ARTEX
 Comment=Open your self-hosted ARTEX security console
 Exec=$BIN_DIR/artex
 Icon=applications-internet
-Terminal=false
+Terminal=true
 Categories=Network;Security;
 StartupNotify=true
 EOF
