@@ -11,7 +11,7 @@ if [[ "${EUID}" -eq 0 ]]; then
   echo "Run this as your normal desktop user, not with sudo." >&2
   exit 1
 fi
-if ! grep -qi 'raspberry' /etc/os-release 2>/dev/null; then
+if [[ ! -e /etc/rpi-issue ]] && ! grep -Eqi 'raspberry|raspbian' /etc/os-release 2>/dev/null; then
   echo "This installer is intended for Raspberry Pi OS." >&2
   exit 1
 fi
