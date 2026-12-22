@@ -5,7 +5,6 @@ set -Eeuo pipefail
 REPO="https://github.com/KRAN-K/ARTEX.git"
 BRANCH="feature/android-apk-raspberry-pi-app"
 APP_DIR="${HOME}/.local/share/artex"
-BIN_DIR="${HOME}/.local/bin"
 
 if [[ "${EUID}" -eq 0 ]]; then
   echo "Run this as your normal desktop user, not with sudo." >&2
