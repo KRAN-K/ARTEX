@@ -21,7 +21,7 @@ fi
 
 echo "Installing ARTEX prerequisites..."
 sudo apt-get update
-sudo apt-get install -y git docker.io docker-compose-v2 curl ca-certificates xdg-utils
+sudo apt-get install -y git docker.io docker-compose curl ca-certificates xdg-utils
 
 sudo systemctl enable --now docker
 if ! id -nG "$USER" | tr ' ' '\n' | grep -qx docker; then
@@ -45,7 +45,7 @@ fi
 bash "$APP_DIR/scripts/install-raspberry-pi-app.sh"
 
 if ! docker compose version >/dev/null 2>&1; then
-  echo "Docker Compose v2 is not available. Install docker-compose-v2 and retry." >&2
+  echo "Docker Compose v2 is not available. Install the Debian docker-compose package (Compose v2) and retry." >&2
   exit 1
 fi
 
